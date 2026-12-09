@@ -1,13 +1,14 @@
 import React from 'react';
-import { ClerkProvider } from '@clerk/react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import { GoogleAuthProvider } from '@site/src/components/GoogleAuth';
 
 export default function Root({ children }) {
   const { siteConfig } = useDocusaurusContext();
-  const clerkPubKey = siteConfig.customFields?.clerkPublishableKey;
+  const clientId = siteConfig.customFields?.googleClientId;
+  const allowedEmails = siteConfig.customFields?.allowedEmails || [];
 
-  if (!clerkPubKey) {
-    console.error('Missing Clerk Publishable Key. Please set CLERK_PUBLISHABLE_KEY in your environment variables.');
+  if (!clientId) {
+    console.error('Missing Google client ID. Set GOOGLE_CLIENT_ID in your environment variables.');
     return (
       <div style={{ padding: '2rem', textAlign: 'center' }}>
         <h2>Configuration Error</h2>
@@ -17,8 +18,8 @@ export default function Root({ children }) {
   }
 
   return (
-    <ClerkProvider publishableKey={clerkPubKey}>
+    <GoogleAuthProvider clientId={clientId} allowedEmails={allowedEmails}>
       {children}
-    </ClerkProvider>
+    </GoogleAuthProvider>
   );
 }

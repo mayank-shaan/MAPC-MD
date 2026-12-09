@@ -11,11 +11,16 @@ const config = {
   title: 'MAPC Study Portal',
   tagline: 'Master of Arts in Psychology - IGNOU Study Materials',
   favicon: 'img/favicon.ico',
-  url: 'https://mapc-msd.vercel.app', // Update with your domain
+  url: 'https://mapc.bymsd.com',
   
   // Custom fields for environment variables
   customFields: {
-    clerkPublishableKey: process.env.CLERK_PUBLISHABLE_KEY || '',
+    googleClientId: process.env.GOOGLE_CLIENT_ID || '',
+    // Optional comma-separated allowlist. Leave empty to let any Google account in.
+    allowedEmails: (process.env.ALLOWED_EMAILS || '')
+      .split(',')
+      .map((e) => e.trim())
+      .filter(Boolean),
   },
   
   stylesheets: [
@@ -166,6 +171,14 @@ const config = {
               {label: 'IGNOU Website', href: 'https://ignou.ac.in'},
               {label: 'eGyanKosh', href: 'https://egyankosh.ac.in'},
               {label: 'Student Portal', href: 'https://ignouadmission.samarth.edu.in'},
+            ],
+          },
+          {
+            title: 'This Site',
+            items: [
+              {label: 'About', to: '/about'},
+              {label: 'Privacy Policy', to: '/privacy'},
+              {label: 'Terms of Service', to: '/terms'},
             ],
           },
         ],
