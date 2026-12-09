@@ -1,40 +1,52 @@
 import React from 'react';
-import { UserButton as ClerkUserButton, useUser } from '@clerk/react';
+import { useAuth } from '@site/src/components/GoogleAuth';
 
 export default function UserButton() {
-  const { isSignedIn, user } = useUser();
+  const { status, user, signOut } = useAuth();
 
-  if (!isSignedIn) {
+  if (status !== 'signedIn' || !user) {
     return null;
   }
 
+  const initial = (user.name || user.email).charAt(0).toUpperCase();
+
   return (
-    <div style={{
-      display: 'flex',
-      alignItems: 'center',
-      gap: '0.5rem',
-      marginLeft: '1rem'
-    }}>
-      <span style={{
-        fontSize: '0.9rem',
-        color: 'var(--ifm-navbar-link-color)',
-        display: 'none',
-        '@media (min-width: 768px)': {
-          display: 'inline'
-        }
-      }}>
-        {user?.firstName || user?.emailAddresses?.[0]?.emailAddress}
-      </span>
-      <ClerkUserButton 
-        appearance={{
-          elements: {
-            avatarBox: {
-              width: '32px',
-              height: '32px'
-            }
-          }
-        }}
-      />
+    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginLeft: '1rem' }}>
+      {user.picture ? (
+        <img
+          src={user.picture}
+          alt={user.name}
+          title={`${user.name} (${user.email})`}
+          referrerPolicy="no-referrer"
+          width={32}
+          height={32}
+          style={{ borderRadius: '50%' }}
+        />
+      ) : (
+        <span
+          title={`${user.name} (${user.email})`}
+          style={{
+            width: 32,
+            height: 32,
+            borderRadius: '50%',
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            background: 'var(--ifm-color-primary)',
+            color: '#fff',
+            fontWeight: 600,
+          }}
+        >
+          {initial}
+        </span>
+      )}
+      <button
+        type="button"
+        onClick={signOut}
+        className="button button--sm button--secondary"
+      >
+        Sign out
+      </button>
     </div>
   );
 }
