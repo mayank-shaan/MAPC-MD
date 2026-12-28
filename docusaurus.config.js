@@ -179,6 +179,7 @@ const config = {
               {label: 'About', to: '/about'},
               {label: 'Privacy Policy', to: '/privacy'},
               {label: 'Terms of Service', to: '/terms'},
+              {label: 'Made by MSD', href: 'https://things.bymsd.com/'},
             ],
           },
         ],
